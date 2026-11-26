@@ -1,0 +1,10 @@
+{
+  "name": "stepanov-practice-8",
+  "private": true,
+  "scripts": {
+    "start": "node demo.js"
+  },
+  "dependencies": {
+    "mongoose": "^8.9.0"
+  }
+}
