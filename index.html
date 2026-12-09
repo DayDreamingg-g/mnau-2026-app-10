@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<title>Чат</title>
+<h1>Чат групи</h1>
+<ul id="messages"></ul>
+<form><input aria-label="Повідомлення" maxlength="500" required>
+<button disabled>Надіслати</button></form>
+<p id="status"></p>
+<script>
+const chat = new WebSocket('ws://' + location.host);
+const input = document.querySelector('input');
+const button = document.querySelector('button');
+chat.onopen = () => { button.disabled = false; };
+chat.onclose = () => {
+  button.disabled = true;
+  document.querySelector('#status').textContent = 'З’єднання закрито';
+};
+chat.onmessage = event => {
+  const item = document.createElement('li');
+  item.textContent = event.data;
+  document.querySelector('#messages').append(item);
+};
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault();
+  if (!input.value.trim() || chat.readyState !== WebSocket.OPEN) return;
+  chat.send(input.value.trim());
+  input.value = '';
+};
+</script>
+</html>
